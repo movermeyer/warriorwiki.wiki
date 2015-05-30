@@ -53,6 +53,10 @@ These are stored in [a GitHub repo](https://github.com/movermeyer/warriorwiki).
 
 # Creating Backups
 
+# Verifying the Backups were Created
+
+# Verifying the Backups are Valid
+
 # Restoring from Backup
 
 # Other Notes

@@ -30,7 +30,7 @@ This section is based on the guide found [here](https://www.mediawiki.org/wiki/U
 1. Attach the policy found in [s3_policy.txt](https://github.com/movermeyer/warriorwiki/blob/master/s3_policy.txt) to the user. This restricts the user to only have access to the single bucket. Make sure to modify the policy to match the name of the bucket you just created.
 
 ## Verify the security of Nginx configuration
-Make sure that nginx.conf is still secure by modern standards. [Mozilla's Secure Server Side TLS Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/) may be useful.
+Make sure that [nginx.conf](https://github.com/movermeyer/warriorwiki/blob/master/docker/nginx.conf) is still secure by modern standards. [Mozilla's Secure Server Side TLS Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/) may be useful.
 
 ## Generate the TLS Certificate
 **Please make sure to do some research into the latest best methods for generating secure certificates. This section is only meant as a brief reference to get you on the right track.**

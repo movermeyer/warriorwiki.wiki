@@ -10,4 +10,3 @@ This guide was originally based on [this page](https://www.mediawiki.org/wiki/Us
 ## Build s3fs from source
 1. Modify the [s3fs_install.sh script](https://github.com/movermeyer/warriorwiki/blob/master/s3fs_install.sh) so that it points to the [latest released version of s3fs](https://github.com/s3fs-fuse/s3fs-fuse/releases). 
 1. Run the script
-    ./s3fs_install.sh script

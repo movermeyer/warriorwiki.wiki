@@ -23,4 +23,4 @@ Make sure to make is only readable by owner:
     mkdir -p /tmp/files.warriorwiki.ca/s3_cache # To be used as cache for S3FS
     chmod 777 /tmp/files.warriorwiki.ca/s3_cache #TODO: Make sure that this is necessary
     mkdir -p /usr/local/data/files.warriorwiki.ca # To mount to, use any path you want
-    s3fs -o use_cache=/tmp/files.warriorwiki.ca/s3_cache files.warriorwiki.ca /usr/local/data/files.warriorwiki.ca
+    s3fs -o allow_other,use_cache=/tmp/files.warriorwiki.ca/s3_cache files.warriorwiki.ca /usr/local/data/files.warriorwiki.ca #We use the `allow_other` flag to allow the docker image to read/write from the mount. TODO: Make sure that this is necessary.

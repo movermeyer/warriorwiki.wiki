@@ -15,6 +15,9 @@ This guide was originally based on [this page](https://www.mediawiki.org/wiki/Us
 S3FS needs AWS access key id and secret key to work. Create .passwd-s3fs file at ~/.passwd-s3fs with content
     
     <AWS Access Key ID>:<AWS Secret Access Key>
+Make sure to make is only readable by owner:
+
+    chmod 400 ~/.passwd-s3fs
 
 ## Mount AWS S3 bucket (files.warriorwiki.ca) to file system
     mkdir -p /tmp/files.warriorwiki.ca/s3_cache # To be used as cache for S3FS

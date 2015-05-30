@@ -22,12 +22,13 @@ For the deployment of _The Warrior Wiki_ you will need the following ready:
 * Docker (docker-io)
 
 #### Preparation of the Amazon S3 bucket
-This section is based on the guide found [here](https://www.mediawiki.org/wiki/User:Chillum/Integration_with_S3).
-
 1. Log into your Amazon AWS account.
 1. Create a bucket that will hold all files uploaded to the wiki ('files.warriorwiki.ca')
 1. Open "Security Credentials" and create a new user that the mediawiki instance will use for its access. ('mediawiki')
 1. Attach the policy found in [s3_policy.txt](https://github.com/movermeyer/warriorwiki/blob/master/s3_policy.txt) to the user. This restricts the user to only have access to the single bucket. Make sure to modify the policy to match the name of the bucket you just created.
+
+## Mount the S3 bucket as a partition
+See the [Mounting S3 on your filesystem](https://github.com/movermeyer/warriorwiki/wiki/Mounting-S3-on-your-filesystem) for instructions on getting the S3 bucket mounted as a partition.
 
 ## Verify the security of Nginx configuration
 Make sure that [nginx.conf](https://github.com/movermeyer/warriorwiki/blob/master/docker/nginx.conf) is still secure by modern standards. [Mozilla's Secure Server Side TLS Generator](https://mozilla.github.io/server-side-tls/ssl-config-generator/) may be useful.

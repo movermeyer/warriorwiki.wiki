@@ -13,6 +13,7 @@ This guide was originally based on [this page](https://www.mediawiki.org/wiki/Us
 
 ## Generate the password file
 S3FS needs AWS access key id and secret key to work. Create .passwd-s3fs file at ~/.passwd-s3fs with content
+    
     <AWS Access Key ID>:<AWS Secret Access Key>
 
 ## Mount AWS S3 bucket (files.warriorwiki.ca) to file system

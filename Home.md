@@ -73,15 +73,17 @@ Then create a secure root password for the new database.
     chmod 400 mysql_pass.txt
 
 Start a MySQL container with two volumes:
+
 1. The directory where you want to store the database ('/usr/local/data/db/').
 1. The directory containing the backup ('/tmp/restore_backup/')
 
 Command:
-    docker run -d --name mysql_restore -v /usr/local/data/db:/var/lib/mysql -v /tmp/restore_backup/:/bak -e MYSQL_ROOT_PASSWORD=`cat warriorwiki/private/mysql_pass.txt` -e MYSQL_DATABASE=warriorwiki -d mysql
+
+    docker run -d --name mysql_restore -v /usr/local/data/db:/var/lib/mysql -v /tmp/restore_backup/:/bak -e MYSQL_ROOT_PASSWORD=\`cat warriorwiki/private/mysql_pass.txt\` -e MYSQL_DATABASE=warriorwiki -d mysql
 
 Next, run the command to restore the database.
 
-    docker exec -i -t mysql_restore bash -c "mysql -u root --password=`cat warriorwiki/private/mysql_pass.txt` warriorwiki < /bak/wiki-2015-05-30.sql"
+    docker exec -i -t mysql_restore bash -c "mysql -u root --password=\`cat warriorwiki/private/mysql_pass.txt\` warriorwiki < /bak/wiki-2015-05-30.sql"
 
 The database backup has been restored to /usr/local/data/db on the host.
 Now destroy the container.
@@ -121,7 +123,7 @@ Mount as volumes:
 
 Don't forget to specify the MySQL password as an environment variable.
 
-    docker run -d -p 80:80 -p 443:443 -v /usr/local/mediawiki:/src/mediawiki -v /etc/ssl/localcerts:/etc/ssl/localcerts --link mysql:mysql -e MYSQL_PASSWORD=`cat warriorwiki/private/mysql_pass.txt` --name=warriorwiki warriorwiki
+    docker run -d -p 80:80 -p 443:443 -v /usr/local/mediawiki:/src/mediawiki -v /etc/ssl/localcerts:/etc/ssl/localcerts --link mysql:mysql -e MYSQL_PASSWORD=\`cat warriorwiki/private/mysql_pass.txt\` --name=warriorwiki warriorwiki
 
 Open port 80 and 443 to the outside world according to your firewall rules.
 

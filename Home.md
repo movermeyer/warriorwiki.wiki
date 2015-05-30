@@ -1,0 +1,77 @@
+Welcome to _The Warrior Wiki_ Installation wiki.
+
+#Introduction
+At first you may find it silly that a wiki would require a separate wiki. However this wiki serves a different purpose.
+
+Should _The Warrior Wiki_ need to be rebuilt from scratch for whatever reason, it should be able to be rebuilt from scratch.
+
+This wiki serves as the store of all information related to the deployment of _The Warrior Wiki_. 
+
+So without further adieu...
+
+# Installation and Deployment
+## Prerequisites
+For the deployment of _The Warrior Wiki_ you will need the following ready:
+* A Linux Box (This guide will assume Ubuntu, but any sufficiently modern flavour will work)
+* An Amazon AWS account
+* A domain name ('warriorwiki.ca', through [namecheap](https://www.namecheap.com/))
+* A Certification Authority subscription (purchased through [namecheap](https://www.namecheap.com/))
+
+### Preparation of the Linux machine
+#### Required packages
+* Docker (docker-io)
+
+#### Preparation of the Amazon S3 bucket
+This section is based on the guide found [here](https://www.mediawiki.org/wiki/User:Chillum/Integration_with_S3).
+
+1. Log into your Amazon AWS account.
+1. Create a bucket that will hold all files uploaded to the wiki ('files.warriorwiki.ca')
+1. Open "Security Credentials" and create a new user that the mediawiki instance will use for its access. ('mediawiki')
+1. Attach the policy found in [s3_policy.txt](https://github.com/movermeyer/warriorwiki/blob/master/s3_policy.txt) to the user. This restricts the user to only have access to the single bucket. Make sure to modify the policy to match the name of the bucket you just created.
+
+## Building the Docker Image
+Clone the repo.
+
+    git clone https://github.com/movermeyer/warriorwiki.git
+Navigate to the 'docker' folder.
+
+    cd warriorwiki/docker
+Build the image.
+
+    docker build --rm=true -t warriorwiki .
+
+## Deploying the MySQL Database Container
+Deploy MySQL Docker container according to [their instructions.][docker-mysql]
+
+    docker run --name mysql -e MYSQL_ROOT_PASSWORD=mysecretpassword -d mysql
+
+## Set the DNS names
+
+
+## Generate the TLS Certificate
+**Please make sure to do some research into the latest best methods for generating secure certificates. This section is only meant as a brief reference to get you on the right track.**
+
+Generate a private key
+
+    openssl genrsa -out /etc/ssl/localcerts/warriorwiki.ca.key 4096
+
+Make it only readable by root
+
+    chmod 400 /etc/ssl/localcerts/warriorwiki.ca.key
+
+Generate a certificate request
+
+    openssl req -new -days 365 -nodes -out /etc/ssl/localcerts/warriorwiki.ca.csr -key /etc/ssl/localcerts/warriorwiki.ca.key
+
+Get the certificate request signed by your CA. Move the resulting file to **/etc/ssl/localcerts/warriorwiki.ca.cst**
+
+## Deploying the Mediawiki Container
+Deploy the warriorwiki docker image and link it to the mysql container, mount the mediawiki branch clone as a volume, and mount the directory containing the TLS certificates. Don't forget to specify the MySQL password as an environment variable.
+
+    docker run -d -p 80:80 -p 443:443 -v /usr/local/mediawiki:/src/mediawiki -v /etc/ssl/localcerts:/etc/ssl/localcerts --link mysql:mysql -e MYSQL_PASSWORD="mysecretpassword" --name=warriorwiki warriorwiki
+
+Open port 80 to the outside world according to your firewall rules.
+
+## Success!
+
+Visit your container on the internet!

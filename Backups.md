@@ -41,6 +41,8 @@ User uploaded files are all the documents and images that have been uploaded to 
 
 We regularly make backups of all the uploaded files, compressed and encrypted and uploaded to Amazon S3. This should not be the same key used for the backup of the database. A copy of the encryption key must be kept offline in a safe and secure location.
 
+Amazon S3 also has the ability to do [bucket versioning](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). This makes each modification of each object in the bucket create a new version of the object. That way you can restore the objects in cases where they get corrupted. By configuring [Object Lifecycle Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html), you can configure old versions to be periodically deleted or moved in [Amazon Glacier](https://aws.amazon.com/glacier/). This strategy could be an alternative backup strategy, but it only really addresses the "File Corruption" issue, and it makes it more difficult to migrate out of AWS.
+
 ##The installation code
 These are the files required to rebuild The Warrior Wiki.
 

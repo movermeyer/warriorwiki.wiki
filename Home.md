@@ -62,7 +62,7 @@ Build the image.
 We use the `--no-cache` option to ensure that you have the latest versions of all packages for security purposes.
 
 ## Deploying the MySQL Database Container
-Deploy MySQL Docker container according to [their instructions.][docker-mysql]
+Deploy MySQL Docker container according to [their instructions.](https://registry.hub.docker.com/_/mysql/)
 
     docker run --name mysql -e MYSQL_ROOT_PASSWORD=mysecretpassword -d mysql
 

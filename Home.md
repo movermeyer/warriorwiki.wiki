@@ -66,8 +66,33 @@ Deploy MySQL Docker container according to [their instructions.](https://registr
 
     docker run --name mysql -e MYSQL_ROOT_PASSWORD=mysecretpassword -d mysql
 
+## Prepare the Mediawiki volume
+**Note: I'm not very happy with the way this is currently done. I am especially concerned with how difficult it might be to upgrade the version of Mediawiki.**
+
+Clone my branch of mediawiki
+    
+    cd /usr/local/
+    git clone https://github.com/movermeyer/mediawiki.git
+    
+Fetch a copy of the 'Vector' skin. Make sure that the skin matches the version of mediawiki in my branch
+
+    cd /usr/local/mediawiki/skins
+    wget https://extdist.wmflabs.org/dist/skins/Vector-REL1_24-4f17ccc.tar.gz Vector.tar.gz
+    tar xvfz Vector.tar.gz
+
+
 ## Deploying the Mediawiki Container
-Deploy the warriorwiki docker image and link it to the mysql container, mount the mediawiki branch clone as a volume, and mount the directory containing the TLS certificates. Don't forget to specify the MySQL password as an environment variable.
+Deploy the warriorwiki docker image:
+
+Link it to:
+* mysql container, 
+
+Mount as volumes:
+* The mediawiki branch clone 
+* The directory containing the TLS certificates
+* The `images` directory of the S3 partition.
+
+Don't forget to specify the MySQL password as an environment variable.
 
     docker run -d -p 80:80 -p 443:443 -v /usr/local/mediawiki:/src/mediawiki -v /etc/ssl/localcerts:/etc/ssl/localcerts --link mysql:mysql -e MYSQL_PASSWORD="mysecretpassword" --name=warriorwiki warriorwiki
 

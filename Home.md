@@ -62,10 +62,36 @@ Build the image.
     docker build --no-cache -t warriorwiki .
 We use the `--no-cache` option to ensure that you have the latest versions of all packages for security purposes.
 
+## Importing an existing MySQL Database
+When restoring a database from a backup, we use the official MySQL Docker image.
+
+First, create the directory where you want to store the database ('/usr/local/data/db/').
+
+Then create a secure root password for the new database.
+
+    dd if=/dev/urandom bs=1 count=32 2>/dev/null | base64 -w 0 | rev | cut -b 2- | rev > warriorwiki/private/mysql_pass.txt
+    chmod 400 mysql_pass.txt
+
+Start a MySQL container with two volumes:
+1. The directory where you want to store the database ('/usr/local/data/db/').
+1. The directory containing the backup ('/tmp/restore_backup/')
+
+Command:
+    docker run -d --name mysql_restore -v /usr/local/data/db:/var/lib/mysql -v /tmp/restore_backup/:/bak -e MYSQL_ROOT_PASSWORD=`cat warriorwiki/private/mysql_pass.txt` -e MYSQL_DATABASE=warriorwiki -d mysql
+
+Next, run the command to restore the database.
+
+    docker exec -i -t mysql_restore bash -c "mysql -u root --password=`cat warriorwiki/private/mysql_pass.txt` warriorwiki < /bak/wiki-2015-05-30.sql"
+
+The database backup has been restored to /usr/local/data/db on the host.
+Now destroy the container.
+
+    docker stop mysql_restore && docker rm mysql_restore
+
 ## Deploying the MySQL Database Container
 Deploy MySQL Docker container according to [their instructions.](https://registry.hub.docker.com/_/mysql/)
 
-    docker run --name mysql -e MYSQL_ROOT_PASSWORD=mysecretpassword -d mysql
+    docker run --name mysql -v /usr/local/data/db:/var/lib/mysql -d mysql
 
 ## Prepare the Mediawiki volume
 **Note: I'm not very happy with the way this is currently done. I am especially concerned with how difficult it might be to upgrade the version of Mediawiki.**
@@ -95,7 +121,7 @@ Mount as volumes:
 
 Don't forget to specify the MySQL password as an environment variable.
 
-    docker run -d -p 80:80 -p 443:443 -v /usr/local/mediawiki:/src/mediawiki -v /etc/ssl/localcerts:/etc/ssl/localcerts --link mysql:mysql -e MYSQL_PASSWORD="mysecretpassword" --name=warriorwiki warriorwiki
+    docker run -d -p 80:80 -p 443:443 -v /usr/local/mediawiki:/src/mediawiki -v /etc/ssl/localcerts:/etc/ssl/localcerts --link mysql:mysql -e MYSQL_PASSWORD=`cat warriorwiki/private/mysql_pass.txt` --name=warriorwiki warriorwiki
 
 Open port 80 and 443 to the outside world according to your firewall rules.
 

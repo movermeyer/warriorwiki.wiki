@@ -106,7 +106,7 @@ Clone my branch of mediawiki
 Fetch a copy of the 'Vector' skin. Make sure that the skin matches the version of mediawiki in my branch
 
     cd /usr/local/mediawiki/skins
-    wget https://extdist.wmflabs.org/dist/skins/Vector-REL1_24-4f17ccc.tar.gz Vector.tar.gz
+    wget https://extdist.wmflabs.org/dist/skins/Vector-REL1_24-4f17ccc.tar.gz -O Vector.tar.gz
     tar xvfz Vector.tar.gz
 
 
